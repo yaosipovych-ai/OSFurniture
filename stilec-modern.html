@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кухонний гарнітур "Лофт" - OSFurniture</title>
+    
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="out-of-stock.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ХЕДЕР -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>OS<span>Furniture</span></h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="home.html">Головна</a></li>
+                    <li><a href="index.html#catalog">Каталог</a></li>
+                    <li><a href="index.html#about">Про нас</a></li>
+                    <li><a href="index.html#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </a>
+                <a href="#"><i class="fas fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="home.html">Головна</a></li>
+                <li><a href="index.html#catalog">Каталог</a></li>
+                <li class="active">Кухонний гарнітур "Лофт"</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="product-page">
+        <div class="container">
+            <div class="product-container">
+
+                <!-- Галерея -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img src="kuhnya-loft.jpg" alt="Кухонний гарнітур Лофт" id="mainProductImage">
+                        <span class="product-badge-out">Немає в наявності</span>
+                    </div>
+                    <div class="thumbnail-images">
+                        <img src="kuhnya-loft.jpg" alt="Вид 1" class="thumbnail active" onclick="changeImage(this.src)">
+                    </div>
+                </div>
+
+                <!-- Інформація -->
+                <div class="product-info">
+                    <h1 class="product-title">Кухонний гарнітур "Лофт"</h1>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(28 відгуків)</span>
+                    </div>
+
+                    <div class="product-price-block">
+                        <div class="current-price">45 999 грн</div>
+                    </div>
+
+                    <div class="out-of-stock">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Немає в наявності</span>
+                    </div>
+
+                    <div class="product-description-full">
+                        <h3>Опис товару</h3>
+                        <p>Сучасна кухня з масиву дерева в стилі лофт. Якісні матеріали, надійна фурнітура, сучасний дизайн. Ідеально підходить для великих кухонь.</p>
+                    </div>
+
+                    <button class="btn btn-primary btn-large btn-disabled" disabled>
+                        Додати до кошика
+                    </button>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Доставка за тарифами перевізника</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Гарантія 3 роки</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <div class="copyright">
+                © 2026 OSFurniture. Всі права захищені.
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        function changeImage(src) {
+            document.getElementById('mainProductImage').src = src;
+        }
+    </script>
+</body>
+</html>

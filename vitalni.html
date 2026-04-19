@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вітальні - OSFurniture</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Хедер -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>OS<span>Furniture</span></h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="home.html">Головна</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">Про нас</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ХЛІБНІ КРИХТИ -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="home.html">Головна</a></li>
+                <li><a href="index.html#catalog">Каталог</a></li>
+                <li><a href="#">Вітальні</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Сторінка категорії -->
+    <section class="category-page">
+        <div class="container">
+            <h1 class="page-title">Меблі для вітальні</h1>
+            
+            <!-- Фільтри -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Сортувати:</label>
+                    <select id="sort-select">
+                        <option value="default">За замовчуванням</option>
+                        <option value="price-asc">Ціна: від дешевших</option>
+                        <option value="price-desc">Ціна: від дорогих</option>
+                        <option value="name">За назвою</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Сітка товарів -->
+            <div class="products-grid" id="products-grid">
+                <!-- Диван Комфорт -->
+                <a href="dyvan-komfort.html" class="product-link">
+                    <div class="product-card">
+                        <div class="product-badge">Хіт</div>
+                        <img src="диванкомфорт.png" alt="Диван Комфорт">
+                        <h3>Диван "Комфорт"</h3>
+                        <p class="product-description">Прямий м'який диван з механізмом єврокнижка</p>
+                        <div class="product-price">12 999 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <!-- Диван Модерн -->
+                <a href="dyvan-erika.html" class="product-link">
+                    <div class="product-card">
+                        <div class="product-badge new">Новинка</div>
+                        <img src="диванеріка.webp" alt="Диван Модерн">
+                        <h3>Диван "Еріка"</h3>
+                        <p class="product-description">Диван-ліжко</p>
+                        <div class="product-price">59 980 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <!-- Крісло Релакс -->
+                <a href="krislo-relax.html" class="product-link">
+                    <div class="product-card">
+                        <img src="кріслорелакс.jpg" alt="Крісло Релакс">
+                        <h3>Крісло "Релакс"</h3>
+                        <p class="product-description">М'яке крісло з підголівником</p>
+                        <div class="product-price">5 999 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <!-- Журнальний столик -->
+                <a href="stolik.html" class="product-link">
+                    <div class="product-card">
+                        <img src="столикжурнальний.jpeg" alt="Журнальний столик">
+                        <h3>Журнальний столик</h3>
+                        <p class="product-description">Журнальний столик QUADRO</p>
+                        <div class="product-price">2 990 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <!-- Тумба під ТБ -->
+                <a href="tv-tumba.html" class="product-link">
+                    <div class="product-card">
+                        <img src="твтумба.webp" alt="Тумба під ТБ">
+                        <h3>Тумба під ТБ "VAYS"</h3>
+                        <p class="product-description">Сучасна тумба з відкритими полицями</p>
+                        <div class="product-price">2 999 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <!-- Стелаж -->
+                <a href="stelaz.html" class="product-link">
+                    <div class="product-card">
+                        <img src="стелаж.jpeg" alt="Стелаж">
+                        <h3>Стелаж "LOFT"</h3>
+                        <p class="product-description">Відкритий стелаж-етажерка у вітальню для книг </p>
+                        <div class="product-price">9 400 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>OSFurniture</h3>
+                <p>Ваш надійний партнер у створенні затишку.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p><i class="fas fa-phone"></i> +380 (66) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> osfurniture@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> м. Луцьк</p>
+            </div>
+            <div class="footer-col">
+                <h4>Інформація</h4>
+                <ul>
+                    <li><a href="#">Про нас</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Гарантія</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OSFurniture. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        // Сортування товарів
+        const sortSelect = document.getElementById('sort-select');
+        const productsGrid = document.getElementById('products-grid');
+        const products = Array.from(productsGrid.children);
+
+        sortSelect.addEventListener('change', function() {
+            const sortValue = this.value;
+            let sortedProducts = [...products];
+
+            switch(sortValue) {
+                case 'price-asc':
+                    sortedProducts.sort((a, b) => {
+                        let priceA = parseInt(a.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        let priceB = parseInt(b.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        return priceA - priceB;
+                    });
+                    break;
+                case 'price-desc':
+                    sortedProducts.sort((a, b) => {
+                        let priceA = parseInt(a.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        let priceB = parseInt(b.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        return priceB - priceA;
+                    });
+                    break;
+                case 'name':
+                    sortedProducts.sort((a, b) => {
+                        let nameA = a.querySelector('h3')?.textContent || '';
+                        let nameB = b.querySelector('h3')?.textContent || '';
+                        return nameA.localeCompare(nameB);
+                    });
+                    break;
+                default:
+                    sortedProducts = products;
+            }
+
+            productsGrid.innerHTML = '';
+            sortedProducts.forEach(product => productsGrid.appendChild(product));
+        });
+    </script>
+</body>
+</html>

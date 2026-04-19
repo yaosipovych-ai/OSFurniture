@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диван "Еріка" - OSFurniture</title>
+    <!-- Підключення CSS -->
+    <link rel="stylesheet" href="lizhko-son.css">
+    <!-- Font Awesome для іконок -->
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <!-- ХЕДЕР -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>OS<span>Furniture</span></h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="home.html">Головна</a></li>
+                    <li><a href="index.html#catalog">Каталог</a></li>
+                    <li><a href="index.html#about">Про нас</a></li>
+                    <li><a href="index.html#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="search.html"><i class="fas fa-search"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ХЛІБНІ КРИХТИ -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="home.html">Головна</a></li>
+                <li><a href="index.html#catalog">Каталог</a></li>
+                <li><a href="#">Спальні</a></li>
+                <li class="active">Диван "Еріка"</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- СТОРІНКА ТОВАРУ -->
+    <section class="product-page">
+        <div class="container">
+            <!-- Основний блок товару -->
+            <div class="product-container">
+                <!-- Галерея -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img src="диванеріка.webp" alt="Ліжко Сон" id="mainProductImage">
+                        <span class="product-badge-large">Хіт продажів</span>
+                    </div>
+                    <div class="thumbnail-images">
+                        <img src="диванеріка.webp" alt="Еріка вид 1" class="thumbnail active" onclick="changeImage(this.src)">
+                        <img src="диванеріка2.webp" alt="Еріка вид 2" class="thumbnail" onclick="changeImage(this.src)">
+                        <img src="диванеріка3.webp" alt="Еріка вид 3" class="thumbnail" onclick="changeImage(this.src)">
+                        <img src="диванеріка4.webp" alt="Еріка вид 4" class="thumbnail" onclick="changeImage(this.src)">
+                        <img src="диванеріка5.webp" alt="Еріка вид 4" class="thumbnail" onclick="changeImage(this.src)">
+                    </div>
+                </div>
+
+                <!-- Інформація про товар -->
+                <div class="product-info">
+                    <h1 class="product-title">Диван "Еріка"</h1>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(48 відгуків)</span>
+                    </div>
+
+                    <div class="product-price-block">
+                        <div class="current-price">59 980 грн</div>
+                    </div>
+
+                    <div class="product-availability">
+                        <i class="fas fa-check-circle"></i>
+                        <span>В наявності</span>
+                    </div>
+
+                    <div class="product-description-full">
+                        <h3>Опис товару</h3>
+                        <p>Диван-ліжко «Ерика» — це елегантне рішення для інтер'єру, де важливі стиль, комфорт і практичність. 
+                            Прямий розкладний диван органічно вписується в вітальню або спальню, 
+                            поєднуючи класичний дизайн із продуманою функціональністю для повсякденного використання.</p> 
+                    </div>
+
+                    <div class="product-options">
+                        <h3>Виберіть колір:</h3>
+                        <div class="color-options">
+                            <div class="color-option grey" data-color="grey" onclick="selectColor('grey')"></div>
+                            <div class="color-option brown" data-color="brown" onclick="selectColor('brown')"></div>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                            <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+                        <button class="btn btn-primary btn-large" 
+                        onclick='addToCart({
+                        id: "dyvan-erika",
+                        name: "Диван \"Еріка\"",
+                        price: 59980,
+                        })'>
+                       Додати до кошика
+                    </button>
+                        <button class="btn-wishlist" onclick="addToWishlist()">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Безкоштовна доставка по Україні</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Гарантія 4 роки</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Повернення 14 днів</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Таби з детальною інформацією -->
+            <div class="product-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" onclick="openTab(event, 'description')">Характеристики</button>
+                    <button class="tab-btn" onclick="openTab(event, 'specs')">Деталі</button>
+                    <button class="tab-btn" onclick="openTab(event, 'reviews')">Відгуки (35)</button>
+                    <button class="tab-btn" onclick="openTab(event, 'delivery')">Доставка та оплата</button>
+                </div>
+
+                <!-- Вкладка Характеристики -->
+                <div id="description" class="tab-content active">
+                    <h3>Характеристики Ліжка "Сон"</h3>
+                    <table class="specs-table">
+                        <tr><td>Тип</td><td>Двоспальне</td></tr>
+                        <tr><td>Механізм трансформації</td><td>Єврокнижка</td></tr>
+                        <tr><td>Спальне місце</td><td>140 х 200 см</td></tr>
+                        <tr><td>Матеріал каркасу</td><td>Масив сосни + ЛДСП</td></tr>
+                        <tr><td>Внутрішній розмір для матраца</td><td>Стандартний (відповідає обраному розміру)</td></tr>
+                        <tr><td>Основа</td><td>Дерев’яні ламелі (16 шт.)</td></tr>
+                        <tr><td>Колір</td><td>Зелений (можливі інші варіанти)</td></tr>
+                        <tr><td>Габарити (Д x Ш x В)</td><td>200 × 160 × 85 см</td></tr>
+                        <tr><td>Вага</td><td>80  кг</td></tr>
+                        <tr><td>Максимальне навантаження</td><td>300 кг</td></tr>
+                    </table>
+                </div>
+
+                <!-- Вкладка Деталі -->
+                <div id="specs" class="tab-content">
+                    <h3>Детальніше про диван "Комфорт"</h3>
+                    <div class="specs-detailed">
+                        <div class="spec-item">
+                            <h4>Механізм трансформації "Єврокнижка"</h4>
+                            <p>Простий та надійний механізм, який дозволяє легко розкласти диван. Для цього потрібно просто потягнути сидіння на себе - воно виїжджає вперед, а спинка опускається на звільнене місце. Утворюється рівне спальне місце без стиків.</p>
+                        </div>
+                        <div class="spec-item">
+                            <h4>Преміальне наповнення</h4>
+                            <p>Багатошарова система з пінополіуретану різної щільності забезпечує оптимальну жорсткість та підтримку. Верхній шар з м'якого ППУ дарує комфорт, а нижній - ортопедичний ефект.</p>
+                        </div>
+                        <div class="spec-item">
+                            <h4>Міцний каркас</h4>
+                            <p>Каркас виготовлений з натурального масиву дерева та багатошарової фанери, що гарантує довговічність та витримує великі навантаження. Посилені вузли з'єднань забезпечують надійність конструкції.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вкладка Відгуки -->
+                <div id="reviews" class="tab-content">
+                    <h3>Відгуки покупців</h3>
+                    <div class="reviews-summary">
+                        <div class="average-rating">
+                            <span class="big-rating">4.7</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span>35 відгуків</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="writeReview()">Написати відгук</button>
+                    </div>
+
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <strong>Ірина Бенштейн</strong>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <span class="review-date">10 березня 2025</span>
+                            </div>
+                            <p class="review-text">Дуже задоволена покупкою! Ліжко зручне, якість хороша!!!</p>
+                        </div>
+                        <div class="review-item">
+                            <div class="review-header">
+                                <strong>Петро Панасенко</strong>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <span class="review-date">1 березня 2025</span>
+                            </div>
+                            <p class="review-text">Хороше ліжко за свої гроші. Хороша якість,приємна, каркас міцний. Доставка як і було написано.</p>
+                        </div>
+                        <div class="review-item">
+                            <div class="review-header">
+                                <strong>Мирослав Скляний</strong>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                </div>
+                                <span class="review-date">25 лютого 2025</span>
+                            </div>
+                            <p class="review-text">Клас,але трохи великий взяли.В цілому, якість добра.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вкладка Доставка -->
+                <div id="delivery" class="tab-content">
+                    <h3>Доставка та оплата</h3>
+                    <div class="delivery-info">
+                        <div class="delivery-method">
+                            <h4><i class="fas fa-truck"></i> Доставка по Україні</h4>
+                            <ul>
+                                <li><strong>Самовивіз:</strong> безкоштовно</li>
+                                <li><strong>По Києву:</strong> безкоштовно</li>
+                                <li><strong>По Україні:</strong> від 350 грн</li>
+                                <li><strong>Терміни:</strong> 1-5 днів</li>
+                            </ul>
+                        </div>
+                        <div class="payment-method">
+                            <h4><i class="fas fa-credit-card"></i> Способи оплати</h4>
+                            <ul>
+                                <li>Оплата при отриманні</li>
+                                <li>Онлайн-оплата карткою</li>
+                                <li>Безготівковий розрахунок</li>
+                                <li>Оплата частинами</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Схожі товари -->
+            <div class="related-products">
+                <h3>Схожі товари</h3>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="диванкомфорт.png" alt="Диван Комфорт">
+                        <h3>Диван "Комфорт"</h3>
+                        <p class="product-description">Кутовий диван</p>
+                        <div class="product-price">12 999 грн</div>
+                        <button class="btn-add">До кошика</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="стілобідній.png" alt="Стіл обідній">
+                        <h3>Диван "Модерн"</h3>
+                        <p class="product-description">Прямий диван</p>
+                        <div class="product-price">14 499 грн</div>
+                        <button class="btn-add">До кошика</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="кріслорелакс2.jpeg" alt="Крісло Релакс">
+                        <h3>Крісло "Релакс"</h3>
+                        <p class="product-description">М'яке крісло</p>
+                        <div class="product-price">6 999 грн</div>
+                        <button class="btn-add">До кошика</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer class="footer" id="contacts">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>OSFurniture</h3>
+                <p>Якісні меблі за доступними цінами.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p><i class="fas fa-phone"></i> +380 (67) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@mebliplus.ua</p>
+                <p><i class="fas fa-map-marker-alt"></i> м. Луцьк</p>
+            </div>
+            <div class="footer-col">
+                <h4>Інформація</h4>
+                <ul>
+                    <li><a href="#">Про нас</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Гарантія</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 OSFurniture. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+     <script src="cart.js"></script> 
+    <script>
+        // === Функції, які потрібні тільки на сторінці товару ===
+
+        // Зміна головного фото
+        function changeImage(src) {
+            document.getElementById('mainProductImage').src = src;
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Вибір кольору
+        function selectColor(color) {
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        // Зміна кількості
+        function increaseQuantity() {
+            let input = document.getElementById('quantity');
+            let value = parseInt(input.value);
+            if (value < 10) input.value = value + 1;
+        }
+
+        function decreaseQuantity() {
+            let input = document.getElementById('quantity');
+            let value = parseInt(input.value);
+            if (value > 1) input.value = value - 1;
+        }
+
+        // Відкрити таб (Характеристики, Відгуки тощо)
+        function openTab(event, tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Написати відгук (тимчасово)
+        function writeReview() {
+            alert('Функція написання відгуку буде доступна найближчим часом');
+        }
+
+        // Додати до обраного (тимчасово)
+        function addToWishlist() {
+            alert('Додано до обраного ❤️');
+        }
+    </script>
+</body>
+</html>

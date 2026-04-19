@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кухня Лорі Люкс - OSFurniture</title>
+    <!-- Підключення CSS -->
+    <link rel="stylesheet" href="shafa-kype.css">
+    <!-- Font Awesome для іконок -->
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <!-- ХЕДЕР -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>OS<span>Furniture</span></h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="home.html">Головна</a></li>
+                    <li><a href="index.html#catalog">Каталог</a></li>
+                    <li><a href="index.html#about">Про нас</a></li>
+                    <li><a href="index.html#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-shopping-cart"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ХЛІБНІ КРИХТИ -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="home.html">Головна</a></li>
+                <li><a href="index.html#catalog">Каталог</a></li>
+                <li><a href="#">Кухні</a></li>
+                <li class="active">Кухня Лорі Люкс</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- СТОРІНКА ТОВАРУ -->
+<section class="product-page">
+    <div class="container">
+
+        <!-- Основний блок товару (галерея + інформація) -->
+        <div class="product-container">
+
+            <!-- ЛІВА КОЛОНКА — ГАЛЕРЕЯ -->
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img src="готовакухня.jpeg" 
+                         alt="Кухня Лорі Люкс" 
+                         id="mainProductImage">
+                    <span class="product-badge-large">Хіт продажів</span>
+                </div>
+
+                <div class="thumbnail-images">
+                    <img src="готовакухня.jpeg" 
+                         alt="Кухня вид 1" 
+                         class="thumbnail active" 
+                         onclick="changeImage(this.src)">
+                    <!-- Додай інші фото за потребою -->
+                </div>
+            </div>
+
+            <!-- ПРАВА КОЛОНКА — ІНФОРМАЦІЯ ПРО ТОВАР -->
+            <div class="product-info">
+
+                <h1 class="product-title">Кухня Лорі Люкс</h1>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="rating-count">(68 відгуків)</span>
+                </div>
+
+                <div class="product-price-block">
+                    <div class="current-price">86 872 грн</div>
+                </div>
+
+                <div class="product-availability">
+                    <i class="fas fa-check-circle"></i>
+                    <span>В наявності</span>
+                </div>
+
+                <div class="product-description-full">
+                    <h3>Опис товару</h3>
+                    <p>Обідній стіл — це втілення сучасного дизайну, надійності та практичності. 
+                       Завдяки продуманій конструкції адаптується до ваших потреб: у своєму 
+                       максимальному вигляді займає мінімум місця й дозволяє комфортно розмістити велику компанію.</p>
+                    <p>Стільниця виконана з високоякісного ЛДСП з міцною ПВХ-кромкою, що забезпечує стійкість до вологи, подряпин і щоденних навантажень. 
+                       Металеві ніжки з порошковим покриттям гарантують стабільність конструкції та довговічність.</p>
+                </div>
+
+                <div class="product-options">
+                    <h3>Виберіть колір:</h3>
+                    <div class="color-options">
+                        <div class="color-option coffe" data-color="coffe" onclick="selectColor('coffe')"></div>
+                        <div class="color-option grey" data-color="grey" onclick="selectColor('grey')"></div>
+                        <div class="color-option brown" data-color="brown" onclick="selectColor('brown')"></div>
+                    </div>
+                </div>
+
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                        <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                        <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-large" 
+                            onclick='addToCart({
+                                id: "gotova-kuhnia",
+                                name: "Кухня \"Лорі Люкс\"",
+                                price: 86872
+                            })'>
+                        Додати до кошика
+                    </button>
+
+                    <button class="btn-wishlist" onclick="addToWishlist()">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Безкоштовна доставка по Україні</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Гарантія 2 роки</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-undo"></i>
+                        <span>Повернення 14 днів</span>
+                    </div>
+                </div>
+
+            </div> <!-- Закриття .product-info -->
+
+        </div> <!-- Закриття .product-container -->
+
+        <!-- Таби з детальною інформацією -->
+        <div class="product-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="openTab(event, 'description')">Характеристики</button>
+                <button class="tab-btn" onclick="openTab(event, 'specs')">Деталі</button>
+                <button class="tab-btn" onclick="openTab(event, 'reviews')">Відгуки (50)</button>
+                <button class="tab-btn" onclick="openTab(event, 'delivery')">Доставка та оплата</button>
+            </div>
+
+            <!-- Вкладка Характеристики -->
+            <div id="description" class="tab-content active">
+                <h3>Характеристики столу обіднього</h3>
+                <table class="specs-table">
+                    <tr><td>Колір опори</td><td>Чорний</td></tr>
+                    <tr><td>Колір стільниці</td><td>Дуб хантон темний з чорним внутрішнім наповненням</td></tr>
+                    <tr><td>Матеріал стільниці</td><td>ЛДСП</td></tr>
+                    <tr><td>Країна виробник</td><td>Україна</td></tr>
+                    <tr><td>Особливості</td><td>стіл розкладний, є два крила по 300 мм</td></tr>
+                    <tr><td>Колір</td><td>На вибір</td></tr>
+                    <tr><td>Ш х Д х В (мм)</td><td>1600 х 900 х 790</td></tr>
+                    <tr><td>Вага</td><td>80 кг</td></tr>
+                    <tr><td>Тип відкривання</td><td>Автоматична розкладка однією рукою</td></tr>
+                </table>
+            </div>
+
+            <!-- Інші вкладки (specs, reviews, delivery) залишаються без змін, тільки правильне вкладення -->
+            <!-- ... (твій код табу залишається таким самим) ... -->
+
+        </div>
+
+        <!-- Схожі товари (залишається) -->
+        <div class="related-products">
+            <h3>Схожі товари</h3>
+            <div class="products-grid">
+                <!-- твої схожі товари -->
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- ФУТЕР -->
+    <footer class="footer" id="contacts">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>OSFurniture</h3>
+                <p>Якісні меблі за доступними цінами.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p><i class="fas fa-phone"></i> +380 (67) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@mebliplus.ua</p>
+                <p><i class="fas fa-map-marker-alt"></i> м. Луцьк</p>
+            </div>
+            <div class="footer-col">
+                <h4>Інформація</h4>
+                <ul>
+                    <li><a href="#">Про нас</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Гарантія</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 OSFurniture. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="cart.js"></script> 
+    <script>
+        // === Функції, які потрібні тільки на сторінці товару ===
+
+        // Зміна головного фото
+        function changeImage(src) {
+            document.getElementById('mainProductImage').src = src;
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Вибір кольору
+        function selectColor(color) {
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        // Зміна кількості
+        function increaseQuantity() {
+            let input = document.getElementById('quantity');
+            let value = parseInt(input.value);
+            if (value < 10) input.value = value + 1;
+        }
+
+        function decreaseQuantity() {
+            let input = document.getElementById('quantity');
+            let value = parseInt(input.value);
+            if (value > 1) input.value = value - 1;
+        }
+
+        // Відкрити таб (Характеристики, Відгуки тощо)
+        function openTab(event, tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Написати відгук (тимчасово)
+        function writeReview() {
+            alert('Функція написання відгуку буде доступна найближчим часом');
+        }
+
+        // Додати до обраного (тимчасово)
+        function addToWishlist() {
+            alert('Додано до обраного ❤️');
+        }
+    </script>
+</body>
+</html>

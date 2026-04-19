@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошик - OSFurniture</title>
+    <link rel="stylesheet" href="cart.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- ХЕДЕР (той самий, що й на інших сторінках) -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>OS<span>Furniture</span></h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="home.html">Головна</a></li>
+                    <li><a href="catalog">Каталог</a></li>
+                    <li><a href="about">Про нас</a></li>
+                    <li><a href="contacts">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="search.html"><i class="fas fa-search"></i></a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </a>
+                <a href="user.html"><i class="fas fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="home.html">Головна</a></li>
+                <li class="active">Кошик</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="cart-page">
+        <div class="container">
+            <h1 class="page-title">Ваш кошик</h1>
+
+            <div class="cart-content">
+                <!-- Список товарів -->
+                <div class="cart-items" id="cart-items">
+                    <!-- JavaScript заповнить товари -->
+                </div>
+
+                <!-- Блок підсумку -->
+                <div class="cart-summary">
+                    <h2>Підсумок замовлення</h2>
+                    
+                    <div class="summary-row">
+                        <span>Товари (<span id="total-items">0</span>)</span>
+                        <span id="subtotal">0 грн</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Доставка</span>
+                        <span id="delivery-cost">За тарифами перевізника</span>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>До оплати</span>
+                        <span id="total-price">0 грн</span>
+                    </div>
+
+                    <button class="btn-checkout" onclick="goToCheckout()">
+                        Оформити замовлення
+                    </button>
+
+                    <a href="home.html" class="continue-shopping">
+                        ← Продовжити покупки
+                    </a>
+                </div>
+            </div>
+
+            <!-- Повідомлення, якщо кошик порожній -->
+            <div class="empty-cart" id="empty-cart" style="display: none;">
+                <i class="fas fa-shopping-cart"></i>
+                <h2>Ваш кошик порожній</h2>
+                <p>Але це можна швидко виправити 😉</p>
+                <a href="home.html" class="btn btn-primary">Перейти до каталогу</a>
+        </div>
+    </section>
+
+            <!-- ФУТЕР -->
+        <footer class="footer">
+            <div class="footer-bottom">
+            <div class="copyright">
+            © 2026 OSFurniture. Всі права захищені.
+                </div>
+            </div>
+        </footer>
+        <script src="cart.js"></script> 
+        <script>
+    // Функція для відображення кошика
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartItemsContainer = document.getElementById('cart-items');
+        const emptyCartDiv = document.getElementById('empty-cart');
+        const cartContent = document.querySelector('.cart-content');
+
+        if (cart.length === 0) {
+            if (cartItemsContainer) cartItemsContainer.innerHTML = '';
+            if (emptyCartDiv) emptyCartDiv.style.display = 'block';
+            if (cartContent) cartContent.style.display = 'none';
+            return;
+        }
+
+        if (emptyCartDiv) emptyCartDiv.style.display = 'none';
+        if (cartContent) cartContent.style.display = 'flex';
+
+        let subtotal = 0;
+        let totalItems = 0;
+
+        cartItemsContainer.innerHTML = cart.map((item, index) => {
+            const itemTotal = item.price * item.quantity;
+            subtotal += itemTotal;
+            totalItems += item.quantity;
+
+            return `
+                <div class="cart-item" data-index="${index}">
+                    <img src="${item.image || 'https://via.placeholder.com/80'}" alt="${item.name}" class="cart-item-img">
+                    <div class="cart-item-details">
+                        <h3>${item.name}</h3>
+                        ${item.color !== 'default' ? `<p>Колір: ${item.color}</p>` : ''}
+                        <p>Ціна: ${item.price.toLocaleString()} грн</p>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button onclick="changeQuantity(${index}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeQuantity(${index}, 1)">+</button>
+                    </div>
+                    <div class="cart-item-price">${itemTotal.toLocaleString()} грн</div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i></button>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('total-items').innerText = totalItems;
+        document.getElementById('subtotal').innerText = subtotal.toLocaleString() + ' грн';
+        document.getElementById('total-price').innerText = subtotal.toLocaleString() + ' грн';
+        updateCartCount();
+    }
+
+    // Зміна кількості
+    function changeQuantity(index, delta) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const newQuantity = cart[index].quantity + delta;
+        
+        if (newQuantity < 1) {
+            removeFromCart(index);
+        } else {
+            cart[index].quantity = newQuantity;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+        }
+    }
+
+    // Видалення товару
+    function removeFromCart(index) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+        updateCartCount();
+    }
+
+    // Оновлення лічильника в хедері
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const countElement = document.getElementById('cart-count');
+        if (countElement) countElement.textContent = total;
+    }
+
+    function goToCheckout() {
+        alert('Функція оформлення замовлення буде доступна найближчим часом');
+    }
+
+    // Завантажуємо кошик при старті сторінки
+    document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+</body>
+</html>

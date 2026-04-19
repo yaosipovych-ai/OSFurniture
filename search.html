@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результати пошуку - OSFurniture</title>
+    
+    <link rel="stylesheet" href="cart.css">        
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   
+</head>
+<body>
+    
+    <!-- ХЕДЕР (скопіюй свій звичайний хедер сюди) -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>OS<span>Furniture</span></h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="home.html">Головна</a></li>
+                    <li><a href="index.html#catalog">Каталог</a></li>
+                    <li><a href="index.html#about">Про нас</a></li>
+                    <li><a href="index.html#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Пошук меблів..." autocomplete="off">
+                    <div id="search-dropdown" class="search-dropdown"></div>
+                </div>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </a>
+                <a href="#"><i class="fas fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основний контент пошуку -->
+    <section class="search-page">
+        <div class="container">
+            <h1>Результати пошуку</h1>
+            <div id="search-results-page" class="products-grid">
+                <!-- Результати будуть завантажені через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <div class="copyright">
+                © 2026 OSFurniture. Всі права захищені.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Підключаємо скрипти -->
+    <script src="products.js"></script>
+    <script src="search.js"></script>
+    
+    <script>
+    function showSearchResults() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q');
+        const resultsContainer = document.getElementById('search-results-page');
+
+        if (!query || query.trim() === '') {
+            resultsContainer.innerHTML = `
+                <div class="no-results">
+                    <h2>Введіть запит у пошуку</h2>
+                    <p>Наприклад: диван, ліжко, крісло, кухня тощо</p>
+                </div>`;
+            return;
+        }
+
+        const results = window.allProducts.filter(product => 
+            product.name.toLowerCase().includes(query.toLowerCase()) ||
+            product.description.toLowerCase().includes(query.toLowerCase()) ||
+            product.category.toLowerCase().includes(query.toLowerCase())
+        );
+
+        if (results.length === 0) {
+            resultsContainer.innerHTML = `
+                <div class="no-results">
+                    <h2>Нічого не знайдено</h2>
+                    <p>За запитом "<strong>${query}</strong>" нічого не знайдено</p>
+                    <p>Спробуйте інший запит</p>
+                </div>`;
+            return;
+        }
+
+        // Виводимо результати
+        let html = '';
+        results.forEach(product => {
+            html += `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}">
+                    <div class="product-card-content">
+                        <h3>${product.name}</h3>
+                        <p class="category">${product.category}</p>
+                        <p class="price">${product.price.toLocaleString('uk-UA')} грн</p>
+                        <a href="${product.url}" class="btn">Переглянути товар</a>
+                    </div>
+                </div>
+            `;
+        });
+
+        resultsContainer.innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', showSearchResults);
+</script>
+</body>
+</html>

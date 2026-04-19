@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кухні - OSFurniture</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>OS<span>Furniture</span></h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="home.html">Головна</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">Про нас</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="home.html">Головна</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li class="active">Кухні</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="category-page">
+        <div class="container">
+            <h1 class="page-title">Меблі для кухні</h1>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Сортувати:</label>
+                    <select id="sort-select">
+                        <option value="default">За замовчуванням</option>
+                        <option value="price-asc">Ціна: від дешевших</option>
+                        <option value="price-desc">Ціна: від дорогих</option>
+                        <option value="name">За назвою</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <a href="stil-obidni.html" class="product-link">
+                    <div class="product-card">
+                        <div class="product-badge sale">Акція</div>
+                        <img src="стілобідній.png" alt="Стіл обідній">
+                        <h3>Стіл обідній</h3>
+                        <p class="product-description">Скляний стіл на металевих ніжках</p>
+                        <div class="product-price">7 900 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="stilec-modern.html" class="product-link">
+                    <div class="product-card product-card-disabled">
+                        <img src="стілецьмодерн.webp" alt="Стілець">
+                        <h3>Стілець "Модерн"</h3>
+                        <p class="product-description">М'який стілець на металевому каркасі</p>
+                        <div class="product-price">2 499 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="kuhnya-loft.html" class="product-link">
+                    <div class="product-card product-card-disabled">
+                        <img src="кухнялофт.jpg" alt="Кухонний гарнітур">
+                        <h3>Кухонний гарнітур "Лофт"</h3>
+                        <p class="product-description">Сучасна кухня з масиву дерева</p>
+                        <div class="product-price">45 999 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="gotova-kuhnia.html" class="product-link">
+                    <div class="product-card">
+                        <img src="готовакухня.jpeg" alt="Підвіска для кухні">
+                        <h3>Кухня Лорі Люкс</h3>
+                        <p class="product-description">Готова кухня</p>
+                        <div class="product-price">86 872 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="kuhony-kyt.html" class="product-link">
+                    <div class="product-card">
+                        <img src="кухоннийкут.webp" alt="Кухонний куточок">
+                        <h3>Кухонний куточок</h3>
+                        <p class="product-description">М'який куточок з ящиком для зберігання</p>
+                        <div class="product-price">6 023 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="bar-stilec.html" class="product-link">
+                    <div class="product-card">
+                        <div class="product-badge">Хіт</div>
+                        <img src="стілецьбар.jpeg" alt="Барний стілець">
+                        <h3>Барний стілець</h3>
+                        <p class="product-description">Регульований по висоті з підніжкою</p>
+                        <div class="product-price">2 190 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>OSFurniture</h3>
+                <p>Ваш надійний партнер у створенні затишку.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p><i class="fas fa-phone"></i> +380 (66) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> osfurniture@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> м. Луцьк</p>
+            </div>
+            <div class="footer-col">
+                <h4>Інформація</h4>
+                <ul>
+                    <li><a href="#">Про нас</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Гарантія</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OSFurniture. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        const sortSelect = document.getElementById('sort-select');
+        const productsGrid = document.getElementById('products-grid');
+        const products = Array.from(productsGrid.children);
+
+        sortSelect.addEventListener('change', function() {
+            const sortValue = this.value;
+            let sortedProducts = [...products];
+            switch(sortValue) {
+                case 'price-asc':
+                    sortedProducts.sort((a, b) => {
+                        let priceA = parseInt(a.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        let priceB = parseInt(b.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        return priceA - priceB;
+                    });
+                    break;
+                case 'price-desc':
+                    sortedProducts.sort((a, b) => {
+                        let priceA = parseInt(a.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        let priceB = parseInt(b.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        return priceB - priceA;
+                    });
+                    break;
+                case 'name':
+                    sortedProducts.sort((a, b) => {
+                        let nameA = a.querySelector('h3')?.textContent || '';
+                        let nameB = b.querySelector('h3')?.textContent || '';
+                        return nameA.localeCompare(nameB);
+                    });
+                    break;
+                default:
+                    sortedProducts = products;
+            }
+            productsGrid.innerHTML = '';
+            sortedProducts.forEach(product => productsGrid.appendChild(product));
+        });
+    </script>
+</body>
+</html>

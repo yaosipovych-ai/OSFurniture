@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спальні - OSFurniture</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>OS<span>Furniture</span></h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="home.html">Головна</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">Про нас</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="home.html">Головна</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li class="active">Спальні</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="category-page">
+        <div class="container">
+            <h1 class="page-title">Меблі для спальні</h1>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Сортувати:</label>
+                    <select id="sort-select">
+                        <option value="default">За замовчуванням</option>
+                        <option value="price-asc">Ціна: від дешевших</option>
+                        <option value="price-desc">Ціна: від дорогих</option>
+                        <option value="name">За назвою</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <a href="lizhko-son.html" class="product-link">
+                    <div class="product-card">
+                        <div class="product-badge">Хіт</div>
+                        <img src="ліжкосон.jpg" alt="Ліжко Сон">
+                        <h3>Ліжко "Сон"</h3>
+                        <p class="product-description">Двоспальне ліжко з ортопедичним матрацом</p>
+                        <div class="product-price">15 499 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="komod-sychasny.html" class="product-link">
+                    <div class="product-card">
+                        <div class="product-badge new">Новинка</div>
+                        <img src="комодсучасний.jpeg" alt="Комод Сучасний">
+                        <h3>Комод "Сучасний"</h3>
+                        <p class="product-description">Стильний комод для спальні</p>
+                        <div class="product-price">7 499 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="shafa-kype.html" class="product-link">
+                    <div class="product-card">
+                        <img src="шафакупе.jpg" alt="Шафа-купе">
+                        <h3>Шафа-купе "Модерн"</h3>
+                        <p class="product-description">Містка шафа з дзеркальними дверима</p>
+                        <div class="product-price">18 999 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="tumba.html" class="product-link">
+                    <div class="product-card">
+                        <img src="тумба.webp" alt="Тумба приліжкова">
+                        <h3>Тумба приліжкова</h3>
+                        <p class="product-description">Компактна тумба з висувною шухлядою</p>
+                        <div class="product-price">1100 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="stolik.html" class="product-link">
+                    <div class="product-card">
+                        <img src="столикжурнальний.jpeg" alt="Туалетний столик">
+                        <h3>Журнальний столик QUADRO</h3>
+                        <p class="product-description">Столик журнальний у стилі лофт "QUADRO" 60х45х60</p>
+                        <div class="product-price">2990 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+
+                <a href="matras.html" class="product-link">
+                    <div class="product-card">
+                        <img src="матрац.webp" alt="Ортопедичний матрац">
+                        <h3>Ортопедичний матрац Smart Mattresses Dual</h3>
+                        <p class="product-description">Анатомічний матрац з ефектом пам'яті</p>
+                        <div class="product-price">6 812 грн</div>
+                        <button class="btn btn-add">До кошика</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>OSFurniture</h3>
+                <p>Ваш надійний партнер у створенні затишку.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p><i class="fas fa-phone"></i> +380 (66) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> osfurniture@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> м. Луцьк</p>
+            </div>
+            <div class="footer-col">
+                <h4>Інформація</h4>
+                <ul>
+                    <li><a href="#">Про нас</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Гарантія</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OSFurniture. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        const sortSelect = document.getElementById('sort-select');
+        const productsGrid = document.getElementById('products-grid');
+        const products = Array.from(productsGrid.children);
+
+        sortSelect.addEventListener('change', function() {
+            const sortValue = this.value;
+            let sortedProducts = [...products];
+            switch(sortValue) {
+                case 'price-asc':
+                    sortedProducts.sort((a, b) => {
+                        let priceA = parseInt(a.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        let priceB = parseInt(b.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        return priceA - priceB;
+                    });
+                    break;
+                case 'price-desc':
+                    sortedProducts.sort((a, b) => {
+                        let priceA = parseInt(a.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        let priceB = parseInt(b.querySelector('.product-price')?.textContent.replace(/[^0-9]/g, '') || 0);
+                        return priceB - priceA;
+                    });
+                    break;
+                case 'name':
+                    sortedProducts.sort((a, b) => {
+                        let nameA = a.querySelector('h3')?.textContent || '';
+                        let nameB = b.querySelector('h3')?.textContent || '';
+                        return nameA.localeCompare(nameB);
+                    });
+                    break;
+                default:
+                    sortedProducts = products;
+            }
+            productsGrid.innerHTML = '';
+            sortedProducts.forEach(product => productsGrid.appendChild(product));
+        });
+    </script>
+</body>
+</html>
